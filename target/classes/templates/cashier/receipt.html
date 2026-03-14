@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="~{layout :: layout (~{::section})}">
+<section>
+  <div class="card p-4">
+    <div class="d-flex justify-content-between">
+      <div>
+        <h4>Receipt</h4>
+        <div class="text-muted">Clinic Workflow</div>
+      </div>
+      <div class="text-end">
+        <div><strong>#</strong> <span th:text="${payment.id}">1</span></div>
+        <div th:text="${#temporals.format(payment.createdAt, 'yyyy-MM-dd HH:mm')}">2026-03-03</div>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col">
+        <div><strong>Patient:</strong> <span th:text="${payment.patient.fullName}">John Doe</span></div>
+        <div><strong>Type:</strong> <span th:text="${payment.type}">CONSULTATION</span></div>
+        <div><strong>Description:</strong> <span th:text="${payment.description}">Desc</span></div>
+      </div>
+      <div class="col text-end">
+        <div class="display-6" th:text="'$' + ${#numbers.formatDecimal(payment.amount,1,2)}">$0.00</div>
+        <div class="badge text-bg-success" th:text="${payment.status}">PAID</div>
+      </div>
+    </div>
+    <div class="mt-3">
+      <a href="/cashier" class="btn btn-outline-secondary">Back</a>
+      <button class="btn btn-primary" onclick="window.print()">Print</button>
+    </div>
+  </div>
+</section>
+</html>

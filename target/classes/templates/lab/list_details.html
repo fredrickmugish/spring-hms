@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="~{layout :: layout (~{::section})}">
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 th:text="'Lab Tests for ' + ${visit.patient.fullName}">Lab Tests</h3>
+    <a class="btn btn-outline-secondary" href="/lab">Back to List</a>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Test Name</th>
+            <th>Status</th>
+            <th>Result</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="t : ${tests}">
+            <td th:text="${t.testName}">Test Name</td>
+            <td>
+              <span class="badge" th:classappend="${t.resultReady ? 'bg-success' : 'bg-warning text-dark'}" 
+                    th:text="${t.resultReady ? 'Ready' : 'Pending'}">Status</span>
+            </td>
+            <td th:text="${t.result ?: '-'}">-</td>
+            <td>
+              <a th:href="@{'/lab/order/' + ${t.id}}" class="btn btn-sm btn-primary" th:if="${!t.resultReady}">Update Result</a>
+              <span th:if="${t.resultReady}" class="text-muted small">Completed</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</html>

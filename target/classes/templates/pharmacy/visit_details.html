@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="~{layout :: layout (~{::section})}">
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Pharmacy</h3>
+    <a class="btn btn-outline-secondary" th:href="@{'/doctor/visit/' + ${visit.id}}">Back to Visit</a>
+  </div>
+  <div class="card p-3">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light"><tr><th>Medicine</th><th>Dosage</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Action</th></tr></thead>
+        <tbody>
+        <tr th:each="i : ${items}">
+          <td th:text="${i.medicineName}">Paracetamol</td>
+          <td th:text="${i.dosage}">1x3</td>
+          <td th:text="${i.quantity}">2</td>
+          <td>
+            <form class="d-flex gap-2" th:action="@{'/pharmacy/item/' + ${i.id} + '/price'}" method="post">
+              <input class="form-control form-control-sm" name="unitPrice" type="number" step="0.01" th:value="${i.unitPrice}" style="max-width: 120px">
+              <button class="btn btn-sm btn-outline-primary">Save</button>
+            </form>
+          </td>
+          <td th:text="${#numbers.formatDecimal(i.totalPrice,1,2)}">$0.00</td>
+          <td></td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+          <th colspan="4" class="text-end">Total</th>
+          <th th:text="${#numbers.formatDecimal(total,1,2)}">$0.00</th>
+          <th></th>
+        </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="text-end">
+      <form th:action="@{'/pharmacy/visit/' + ${visit.id} + '/charge'}" method="post">
+        <button class="btn btn-success">Send to Cashier</button>
+      </form>
+    </div>
+  </div>
+</section>
+</html>

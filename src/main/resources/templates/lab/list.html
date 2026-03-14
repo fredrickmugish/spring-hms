@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" th:replace="~{layout :: layout (~{::section})}">
+<section>
+  <h2 class="mb-4">Laboratory Dashboard</h2>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white fw-bold">
+      Tests Ready to Process (Paid)
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Patient</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="v : ${paidVisits}">
+              <td th:text="${v.patient.fullName}">Patient Name</td>
+              <td class="small text-muted" th:text="${v.status}">Status</td>
+              <td>
+                <a th:href="@{/lab/visit/{id}(id=${v.id})}" class="btn btn-sm btn-primary">Process Tests</a>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(paidVisits)}">
+              <td colspan="3" class="text-center py-4 text-muted">No tests waiting for processing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</html>
